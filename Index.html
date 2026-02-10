@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>San Valentín 💕</title>
+
+  <!-- Fuente bonita -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d88;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      margin: auto;
+    }
+
+    button {
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      box-shadow: 0 8px 20px rgba(255,77,136,0.4);
+    }
+
+    #noBtn {
+      background-color: #ffe3ed;
+      color: #ff4d88;
+      left: 50px;
+      top: 20px;
+    }
+
+    .message {
+      display: none;
+      font-family: 'Pacifico', cursive;
+      color: #ff4d88;
+      font-size: 2rem;
+    }
+
+    .sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="main">
+    <h1>¿Quieres ser mi San Valentín?</h1>
+    <div class="emoji">💕</div>
+
+    <div class="buttons">
+      <button id="yesBtn">Sí 💖</button>
+      <button id="noBtn">No 😶</button>
+    </div>
+  </div>
+
+  <div class="container message" id="loveMessage">
+    <div>Sabía que dirías que sí 💕</div>
+    <div class="sub">Te amo. Eres mi persona favorita.</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const main = document.getElementById("main");
+    const loveMessage = document.getElementById("loveMessage");
+
+    let scale = 1;
+    let phrases = ["¿Segura? 😶", "Inténtalo otra vez 👀", "No creo 😏"];
+    let index = 0;
+
+    noBtn.addEventListener("click", () => {
+      scale -= 0.1;
+      if (scale < 0.3) scale = 0.3;
+      noBtn.style.transform = `scale(${scale})`;
+
+      const x = Math.random() * 200;
+      const y = Math.random() * 120;
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      noBtn.innerText = phrases[index];
+      index = (index + 1) % phrases.length;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      main.style.display = "none";
+      loveMessage.style.display = "block";
+
+      for (let i = 0; i < 40; i++) {
+        createHeart();
+      }
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "-20px";
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
